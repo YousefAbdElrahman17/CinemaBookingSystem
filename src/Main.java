@@ -33,14 +33,14 @@ public class Main{
         String[] moviesNames = new String[moviesNum];
         System.out.println("movie Names");
         for(int i=0; i<moviesNum; i++){
-            System.out.print("Movie ("+(i+1)+"): ");
+            System.out.print("Movie("+(i+1)+"): ");
             moviesNames[i] = in.nextLine();
         }
 
         //-------- Menu ---------
         menu: while (true) {
             System.out.print(""" 
-                    ========= ATM =========
+                    ========= Cinema =========
                     1. Display Seats
                     2. Book Seat
                     3. Cancel Booking
@@ -85,7 +85,7 @@ public class Main{
         int book = Integer.parseInt(in.nextLine());
         int row = (book / 10);
         int col = (book % 10);
-        if(row<= rowsNum && col<=colsNum){
+        if(row<=rowsNum && row>0 && col<=colsNum && col>0){
             if(seats[row - 1][col - 1]!='X') {
                 seats[row - 1][col - 1] = 'X';
                 System.out.println("Booked Successfully.");
@@ -106,7 +106,7 @@ public class Main{
         int book = Integer.parseInt(in.nextLine());
         int row = (book / 10);
         int col = (book % 10);
-        if(row<=rowsNum && col<=colsNum){
+        if(row<=rowsNum && row>0 && col<=colsNum && col>0){
             if(seats[row - 1][col - 1]=='X') {
                 seats[row - 1][col - 1] = 'O';
                 System.out.println("Booked cancelled Successfully.");
@@ -130,7 +130,7 @@ public class Main{
 
     public static void showSeatsStatus(int rowsNum, int colsNum){
         System.out.print("Available seats: "+availableSeats + "\nBooked Seats: "+bookedSeats);
-        System.out.print((bookedSeats>=(rowsNum*colsNum*0.8))?"\nAlmost Full\n":"\n");
+        System.out.print((bookedSeats>(rowsNum*colsNum*0.8))?"\nAlmost Full\n":"\n");
     }
 
     public static void exit(){

@@ -56,7 +56,7 @@ public class Main{
                 case 2 -> bookSeat(seats, rowsNum, colsNum);
                 case 3 -> cancelBooking(seats, rowsNum, colsNum);
                 case 4 -> showAllMovies(moviesNames);
-                case 5 -> showSeatsStatus();
+                case 5 -> showSeatsStatus(rowsNum, colsNum);
                 case 0 -> {
                     exit();
                     break menu;
@@ -128,8 +128,9 @@ public class Main{
         }
     }
 
-    public static void showSeatsStatus(){
-        System.out.println("Available seats: "+availableSeats + "\nBooked Seats: "+bookedSeats);
+    public static void showSeatsStatus(int rowsNum, int colsNum){
+        System.out.print("Available seats: "+availableSeats + "\nBooked Seats: "+bookedSeats);
+        System.out.print((bookedSeats>=(rowsNum*colsNum*0.8))?"\nAlmost Full\n":"\n");
     }
 
     public static void exit(){

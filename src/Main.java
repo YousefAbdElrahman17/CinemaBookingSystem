@@ -14,9 +14,9 @@ public class Main{
 
         //---------- Seats -----------
         System.out.println("Enter number of rows and columns that will represent the seats");
-        System.out.print("Rows: ");
+        System.out.print("Rows(between 1,9): ");
         int rowsNum = Integer.parseInt(in.nextLine());
-        System.out.print("Columns: ");
+        System.out.print("Columns(between 1,9): ");
         int colsNum = Integer.parseInt(in.nextLine());
         char[][] seats = new char[rowsNum][colsNum];
 
@@ -136,6 +136,4 @@ public class Main{
     public static void exit(){
         System.out.println("Goodbye!");
     }
-
-
 }
